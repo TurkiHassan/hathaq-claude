@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-arabic: 'IBM Plex Sans Arabic';
+    --font-mono:   'IBM Plex Mono';
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    background-color: #060c18;
+    color: #cfe0f5;
+    font-family: var(--font-arabic), 'Noto Sans Arabic', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #060c18; }
+  ::-webkit-scrollbar-thumb { background: #1d3050; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #254870; }
+
+  /* Selection */
+  ::selection { background: rgba(0,217,139,0.2); color: #cfe0f5; }
+}
+
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-bg-card border border-border-dim rounded-xl;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-border hover:shadow-lg hover:shadow-black/30;
+  }
+
+  /* Glow effects */
+  .glow-green { box-shadow: 0 0 20px rgba(0,217,139,0.15); }
+  .glow-red   { box-shadow: 0 0 20px rgba(255,58,69,0.15); }
+  .glow-blue  { box-shadow: 0 0 20px rgba(61,158,255,0.15); }
+
+  /* Stat number */
+  .stat-num {
+    @apply font-mono text-4xl font-bold tracking-tight;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Label tag */
+  .tag {
+    @apply text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border;
+  }
+
+  /* Pulsing dot */
+  .dot-live {
+    @apply inline-block w-2 h-2 rounded-full bg-green animate-pulse;
+  }
+  .dot-warn {
+    @apply inline-block w-2 h-2 rounded-full bg-amber animate-pulse;
+  }
+  .dot-dead {
+    @apply inline-block w-2 h-2 rounded-full bg-threat;
+  }
+
+  /* Tactical grid bg */
+  .tactical-bg {
+    background-color: #060c18;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='%231d3050' stroke-width='0.4'/%3E%3C/svg%3E");
+  }
+
+  /* Scan line overlay */
+  .scan-lines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-green text-bg-base font-semibold px-5 py-2.5 rounded-lg text-sm
+           transition-all duration-150 hover:bg-green/90 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply border border-border text-txt-secondary px-5 py-2.5 rounded-lg text-sm
+           transition-all duration-150 hover:border-green/40 hover:text-txt-primary active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply bg-threat/20 text-threat border border-threat/30 px-5 py-2.5 rounded-lg text-sm
+           transition-all duration-150 hover:bg-threat/30 active:scale-[0.98];
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-1.5 rounded-full bg-border-dim overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply flex items-center gap-3 mb-6;
+  }
+  .section-title {
+    @apply text-txt-primary font-semibold text-lg;
+  }
+  .section-bar {
+    @apply w-6 h-0.5 bg-green;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply text-txt-dim font-mono text-[11px] uppercase tracking-widest py-3 px-4
+           border-b border-border-dim text-right;
+  }
+  .data-table td {
+    @apply py-3 px-4 border-b border-border-dim/50 text-txt-secondary;
+  }
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-bg-elevated/50;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .font-tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Recharts overrides for dark theme */
+.recharts-cartesian-grid line { stroke: #1d3050; }
+.recharts-cartesian-axis-tick-value { fill: #3a5878; font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+.recharts-tooltip-wrapper { outline: none; }
+.recharts-default-tooltip {
+  background: #0f1d30 !important;
+  border: 1px solid #1d3050 !important;
+  border-radius: 8px !important;
+  color: #cfe0f5 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13px !important;
+}
+.recharts-tooltip-item { color: #cfe0f5 !important; }
+.recharts-legend-item-text { color: #6b8db5 !important; font-size: 12px !important; }
